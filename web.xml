@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+    <!-- Application Display Name -->
+    <display-name>Group Management System</display-name>
+
+    <!-- Description of the application -->
+    <description>A complete Java Web Application for managing groups with CRUD operations</description>
+
+    <!-- ============================================
+         SERVLET MAPPINGS
+         ============================================ -->
+
+    <!-- Dashboard Servlet - Displays all groups -->
+    <servlet>
+        <servlet-name>DashboardServlet</servlet-name>
+        <servlet-class>com.group.controller.DashboardServlet</servlet-class>
+    </servlet>
+
+    <!-- Add Group Servlet - Handles group addition -->
+    <servlet>
+        <servlet-name>AddGroupServlet</servlet-name>
+        <servlet-class>com.group.controller.AddGroupServlet</servlet-class>
+    </servlet>
+
+    <!-- Update Group Servlet - Handles group updates -->
+    <servlet>
+        <servlet-name>UpdateGroupServlet</servlet-name>
+        <servlet-class>com.group.controller.UpdateGroupServlet</servlet-class>
+    </servlet>
+
+    <!-- Delete Group Servlet - Handles soft delete -->
+    <servlet>
+        <servlet-name>DeleteGroupServlet</servlet-name>
+        <servlet-class>com.group.controller.DeleteGroupServlet</servlet-class>
+    </servlet>
+
+    <!-- Search Group Servlet - Handles group search by name -->
+    <servlet>
+        <servlet-name>SearchServlet</servlet-name>
+        <servlet-class>com.group.controller.SearchServlet</servlet-class>
+    </servlet>
+
+    <!-- ============================================
+         URL PATTERN MAPPINGS
+         ============================================ -->
+
+    <!-- Maps /dashboard requests to DashboardServlet -->
+    <servlet-mapping>
+        <servlet-name>DashboardServlet</servlet-name>
+        <url-pattern>/dashboard</url-pattern>
+    </servlet-mapping>
+
+    <!-- Maps /add-group requests to AddGroupServlet -->
+    <servlet-mapping>
+        <servlet-name>AddGroupServlet</servlet-name>
+        <url-pattern>/add-group</url-pattern>
+    </servlet-mapping>
+
+    <!-- Maps /update-group requests to UpdateGroupServlet -->
+    <servlet-mapping>
+        <servlet-name>UpdateGroupServlet</servlet-name>
+        <url-pattern>/update-group</url-pattern>
+    </servlet-mapping>
+
+    <!-- Maps /delete-group requests to DeleteGroupServlet -->
+    <servlet-mapping>
+        <servlet-name>DeleteGroupServlet</servlet-name>
+        <url-pattern>/delete-group</url-pattern>
+    </servlet-mapping>
+
+    <!-- Maps /search requests to SearchServlet -->
+    <servlet-mapping>
+        <servlet-name>SearchServlet</servlet-name>
+        <url-pattern>/search</url-pattern>
+    </servlet-mapping>
+
+    <!-- ============================================
+         WELCOME FILES
+         ============================================ -->
+
+    <!-- Specifies default pages when accessing root URL -->
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+        <welcome-file>dashboard.jsp</welcome-file>
+    </welcome-file-list>
+
+    <!-- ============================================
+         ERROR PAGE HANDLING
+         ============================================ -->
+
+    <!-- Handles 404 - Page Not Found errors -->
+    <error-page>
+        <error-code>404</error-code>
+        <location>/WEB-INF/views/error/404.jsp</location>
+    </error-page>
+
+    <!-- Handles 500 - Internal Server Error -->
+    <error-page>
+        <error-code>500</error-code>
+        <location>/WEB-INF/views/error/500.jsp</location>
+    </error-page>
+
+    <!-- ============================================
+         SESSION CONFIGURATION
+         ============================================ -->
+
+    <!-- Session timeout in minutes (30 minutes of inactivity) -->
+    <session-config>
+        <tracking-mode>COOKIE</tracking-mode>
+        <cookie-config>
+            <secure>false</secure>
+            <http-only>true</http-only>
+        </cookie-config>
+        <timeout>30</timeout>
+    </session-config>
+
+    <!-- ============================================
+         MIME TYPE MAPPINGS
+         ============================================ -->
+
+    <!-- Ensures JavaScript files are served with correct MIME type -->
+    <mime-mapping>
+        <extension>js</extension>
+        <mime-type>application/javascript</mime-type>
+    </mime-mapping>
+
+    <!-- Ensures CSS files are served with correct MIME type -->
+    <mime-mapping>
+        <extension>css</extension>
+        <mime-type>text/css</mime-type>
+    </mime-mapping>
+
+</web-app>

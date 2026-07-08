@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- ============================================
+         PROJECT INFORMATION
+         ============================================ -->
+    
+    <!-- Group ID: Organization/package identifier -->
+    <groupId>com.group</groupId>
+    
+    <!-- Artifact ID: Project name -->
+    <artifactId>group-management-system</artifactId>
+    
+    <!-- Version: Project version -->
+    <version>1.0.0</version>
+    
+    <!-- Packaging: WAR (Web Application Archive) for Tomcat -->
+    <packaging>war</packaging>
+
+    <!-- Project Name and Description -->
+    <name>Group Management System</name>
+    <description>
+        A Java-based web application for managing groups with CRUD operations,
+        built using Jakarta Servlet and MySQL database.
+    </description>
+
+    <!-- ============================================
+         PROPERTIES (Variables for easy maintenance)
+         ============================================ -->
+    
+    <properties>
+        <!-- Project encoding -->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        
+        <!-- Java version (Java 11+) -->
+        <maven.compiler.source>11</maven.compiler.source>
+        <maven.compiler.target>11</maven.compiler.target>
+        
+        <!-- Dependency versions -->
+        <jakarta-servlet-api.version>6.0.0</jakarta-servlet-api.version>
+        <jakarta-jsp-api.version>3.1.1</jakarta-jsp-api.version>
+        <jakarta-jstl.version>3.0.1</jakarta-jstl.version>
+        <mysql-connector.version>8.0.33</mysql-connector.version>
+    </properties>
+
+    <!-- ============================================
+         DEPENDENCIES
+         ============================================ -->
+    
+    <dependencies>
+        
+        <!-- ========== JAKARTA SERVLET API ========== -->
+        <!-- Purpose: Provides HttpServlet, HttpServletRequest, etc. -->
+        <!-- Used for: Creating servlets that handle HTTP requests -->
+        <!-- Scope: provided (Tomcat provides this at runtime) -->
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <version>${jakarta-servlet-api.version}</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- ========== JAKARTA JSP API ========== -->
+        <!-- Purpose: Provides support for JSP (JavaServer Pages) -->
+        <!-- Used for: Creating dynamic web pages (.jsp files) -->
+        <!-- Scope: provided (Tomcat provides this at runtime) -->
+        <dependency>
+            <groupId>jakarta.servlet.jsp</groupId>
+            <artifactId>jakarta.servlet.jsp-api</artifactId>
+            <version>${jakarta-jsp-api.version}</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- ========== JAKARTA STANDARD TAG LIBRARY (JSTL) ========== -->
+        <!-- Purpose: Provides custom JSP tags (c:if, c:forEach, etc.) -->
+        <!-- Used for: Iteration, conditionals, and formatting in JSP -->
+        <!-- Example: <c:forEach var="group" items="${groups}"> -->
+        <dependency>
+            <groupId>jakarta.servlet.jsp.jstl</groupId>
+            <artifactId>jakarta.servlet.jsp.jstl-api</artifactId>
+            <version>${jakarta-jstl.version}</version>
+        </dependency>
+
+        <!-- ========== MYSQL CONNECTOR/J ========== -->
+        <!-- Purpose: JDBC driver for MySQL database -->
+        <!-- Used for: Database connectivity and SQL queries -->
+        <!-- Class: com.mysql.cj.jdbc.Driver -->
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-java</artifactId>
+            <version>${mysql-connector.version}</version>
+        </dependency>
+
+        <!-- ========== JUNIT (TESTING) ========== -->
+        <!-- Purpose: Unit testing framework -->
+        <!-- Scope: test (only used during testing, not in production) -->
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>4.13.2</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <!-- ============================================
+         BUILD CONFIGURATION
+         ============================================ -->
+    
+    <build>
+        <!-- Final name of the WAR file -->
+        <!-- This will be deployed as: group-management-system.war -->
+        <finalName>group-management-system</finalName>
+        
+        <!-- Source and resource directories -->
+        <sourceDirectory>src/main/java</sourceDirectory>
+        <testSourceDirectory>src/test/java</testSourceDirectory>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+            </resource>
+        </resources>
+
+        <plugins>
+            <!-- ========== COMPILER PLUGIN ========== -->
+            <!-- Compiles Java source files -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.11.0</version>
+                <configuration>
+                    <source>11</source>
+                    <target>11</target>
+                </configuration>
+            </plugin>
+
+            <!-- ========== WAR PLUGIN ========== -->
+            <!-- Packages application as WAR file for Tomcat -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+                <version>3.4.0</version>
+                <configuration>
+                    <warName>group-management-system</warName>
+                    <webappDirectory>${project.build.directory}/${project.build.finalName}</webappDirectory>
+                </configuration>
+            </plugin>
+
+            <!-- ========== TOMCAT7 PLUGIN ========== -->
+            <!-- Allows running Tomcat directly from Maven -->
+            <!-- Usage: mvn tomcat7:run -->
+            <!-- This starts Tomcat on port 8080 -->
+            <plugin>
+                <groupId>org.apache.tomcat.maven</groupId>
+                <artifactId>tomcat7-maven-plugin</artifactId>
+                <version>2.2</version>
+                <configuration>
+                    <port>8080</port>
+                    <path>/group-management-system</path>
+                </configuration>
+            </plugin>
+
+            <!-- ========== SUREFIRE PLUGIN ========== -->
+            <!-- Runs unit tests during build -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.1.2</version>
+            </plugin>
+        </plugins>
+    </build>
+
+    <!-- ============================================
+         REPOSITORIES (Where to download dependencies)
+         ============================================ -->
+    
+    <repositories>
+        <!-- Central Maven Repository -->
+        <repository>
+            <id>central</id>
+            <name>Central Repository</name>
+            <url>https://repo.maven.apache.org/maven2</url>
+            <layout>default</layout>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
+        </repository>
+    </repositories>
+
+</project>
